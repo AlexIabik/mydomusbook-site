@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A7462"/><stop offset="1" stop-color="#1E4237"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <!-- tetto -->
+  <path d="M232 488 L512 262 L792 488" fill="none" stroke="#F6F0E4" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- comignolo -->
+  <path d="M660 300 L660 360 L710 400 L710 300 Z" fill="#F6F0E4"/>
+  <!-- libro aperto: pagine -->
+  <path d="M296 548 C368 516 440 516 500 548 L500 790 C440 758 368 758 296 790 Z" fill="#F6F0E4"/>
+  <path d="M728 548 C656 516 584 516 524 548 L524 790 C584 758 656 758 728 790 Z" fill="#F6F0E4"/>
+  <!-- righe di testo -->
+  <g stroke="#2E5E4E" stroke-opacity="0.35" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M336 600 C384 584 424 584 464 600"/>
+    <path d="M336 648 C384 632 424 632 464 648"/>
+    <path d="M336 696 C384 680 424 680 464 696"/>
+    <path d="M560 648 C600 632 640 632 688 648"/>
+    <path d="M560 696 C600 680 640 680 688 696"/>
+  </g>
+  <!-- segnalibro -->
+  <path d="M604 512 L652 512 L652 606 L628 586 L604 606 Z" fill="#E3A64A"/>
+</svg>
