@@ -4,18 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyDomusBook</title>
+<meta name="description" content="All your properties in your pocket: bookings, leases, expenses, maintenance and deadlines. Works offline, no account, with your data encrypted on your phone.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>body{font-family:system-ui,sans-serif;line-height:1.6;max-width:760px;margin:0 auto;padding:24px 20px}h1{display:flex;align-items:center;gap:16px}h1 img{width:72px;height:72px;border-radius:16px}</style>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:#1f2933;max-width:760px;margin:0 auto;padding:32px 20px 48px}
+h1{display:flex;align-items:center;gap:16px;font-size:2rem;margin:0 0 1rem}h1 img{width:72px;height:72px;border-radius:16px}
+h2{font-size:1.25rem;margin:0 0 .5rem;color:#1E4237}
+nav{margin-bottom:1.5rem}nav a{margin-right:.75rem;color:#2f6f4f}
+section{border-top:1px solid #e3e8e5;padding:1.25rem 0}a{color:#2f6f4f}.support{font-size:.95rem}
+.js section{display:none}.js section.on{display:block}
+@media (prefers-color-scheme:dark){body{background:#111;color:#e5e7eb}h2{color:#a7dcc0}a,nav a{color:#7fd1a5}section{border-color:#2a2f2c}}
+</style>
 </head>
 <body>
 <h1><img src="icon.svg" alt="">MyDomusBook</h1>
-<ul>
-<li>Italiano: <a href="it/terms.html">Termini e condizioni</a> · <a href="it/privacy.html">Informativa sulla privacy</a></li>
-<li>English: <a href="en/terms.html">Terms and conditions</a> · <a href="en/privacy.html">Privacy policy</a></li>
-<li>Deutsch: <a href="de/terms.html">Nutzungsbedingungen</a> · <a href="de/privacy.html">Datenschutzerklärung</a></li>
-<li>Français: <a href="fr/terms.html">Conditions d&#39;utilisation</a> · <a href="fr/privacy.html">Politique de confidentialité</a></li>
-<li>Español: <a href="es/terms.html">Términos y condiciones</a> · <a href="es/privacy.html">Política de privacidad</a></li>
-</ul>
+<nav><a href="#it" data-lang="it">Italiano</a><a href="#en" data-lang="en">English</a><a href="#de" data-lang="de">Deutsch</a><a href="#fr" data-lang="fr">Français</a><a href="#es" data-lang="es">Español</a></nav>
+<section lang="it" id="it">
+<h2>Il libretto digitale dei tuoi immobili</h2>
+<p>Tutti i tuoi immobili in tasca: prenotazioni, contratti, spese, manutenzioni e scadenze. Funziona offline, senza account, con i dati cifrati sul telefono.</p>
+<p class="links"><a href="it/terms.html">Termini e condizioni</a> · <a href="it/privacy.html">Informativa sulla privacy</a></p>
+<p class="support">Assistenza: <a href="mailto:darkfof@gmail.com">darkfof@gmail.com</a></p>
+</section>
+<section lang="en" id="en">
+<h2>The digital logbook for your properties</h2>
+<p>All your properties in your pocket: bookings, leases, expenses, maintenance and deadlines. Works offline, no account, with your data encrypted on your phone.</p>
+<p class="links"><a href="en/terms.html">Terms and conditions</a> · <a href="en/privacy.html">Privacy policy</a></p>
+<p class="support">Support: <a href="mailto:darkfof@gmail.com">darkfof@gmail.com</a></p>
+</section>
+<section lang="de" id="de">
+<h2>Das digitale Hausbuch für Ihre Immobilien</h2>
+<p>Alle Immobilien in der Tasche: Buchungen, Mietverträge, Ausgaben, Wartung und Fristen. Funktioniert offline, ohne Konto, mit verschlüsselten Daten auf dem Handy.</p>
+<p class="links"><a href="de/terms.html">Nutzungsbedingungen</a> · <a href="de/privacy.html">Datenschutzerklärung</a></p>
+<p class="support">Support: <a href="mailto:darkfof@gmail.com">darkfof@gmail.com</a></p>
+</section>
+<section lang="fr" id="fr">
+<h2>Le carnet numérique de vos biens</h2>
+<p>Tous vos biens dans la poche : réservations, baux, dépenses, entretien et échéances. Fonctionne hors ligne, sans compte, avec vos données chiffrées sur le téléphone.</p>
+<p class="links"><a href="fr/terms.html">Conditions d&#39;utilisation</a> · <a href="fr/privacy.html">Politique de confidentialité</a></p>
+<p class="support">Assistance: <a href="mailto:darkfof@gmail.com">darkfof@gmail.com</a></p>
+</section>
+<section lang="es" id="es">
+<h2>El libro digital de tus inmuebles</h2>
+<p>Todos tus inmuebles en el bolsillo: reservas, contratos, gastos, mantenimiento y vencimientos. Funciona sin conexión, sin cuenta y con tus datos cifrados en el móvil.</p>
+<p class="links"><a href="es/terms.html">Términos y condiciones</a> · <a href="es/privacy.html">Política de privacidad</a></p>
+<p class="support">Soporte: <a href="mailto:darkfof@gmail.com">darkfof@gmail.com</a></p>
+</section>
+<script>
+// Mostra la lingua del browser (o quella scelta); senza JavaScript si vedono tutte.
+(function () {
+  var langs = ["it","en","de","fr","es"];
+  function show(l) {
+    document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === l); });
+    document.documentElement.lang = l;
+  }
+  var wanted = location.hash.slice(1) || (navigator.language || 'it').slice(0, 2);
+  document.documentElement.classList.add('js');
+  show(langs.indexOf(wanted) >= 0 ? wanted : 'en');
+  document.querySelectorAll('nav a').forEach(function (a) {
+    a.addEventListener('click', function () { show(a.dataset.lang); });
+  });
+})();
+</script>
 </body>
 </html>
